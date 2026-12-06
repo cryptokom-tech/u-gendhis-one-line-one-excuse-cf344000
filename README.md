@@ -17,9 +17,9 @@ that as a scheduling problem.
 ## The program
 
 `main.py` (Python 3, standard library only) writes the line to
-`/output/entry.txt` after checking it: a single line of 1 to 200
-characters, not only white space, then reads it back to confirm the
-bytes match. No network, identical bytes every run.
+`/output/entry.txt` after checking it: a single line and a single
+sentence of 1 to 200 characters, not only white space, then reads it
+back to confirm the bytes match. No network, identical bytes every run.
 
 ## Run it
 

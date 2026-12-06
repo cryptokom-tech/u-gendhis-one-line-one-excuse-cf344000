@@ -8,9 +8,9 @@ blog post and quietly falls apart on the final word, which is where
 the laugh sits.
 
 The program checks its own line before writing: UTF-8 text, a single
-line, 1 to 200 characters, not only white space. It uses only the
-standard library, touches no network, and writes identical bytes on
-every run.
+line and a single sentence, 1 to 200 characters, not only white
+space. It uses only the standard library, touches no network, and
+writes identical bytes on every run.
 """
 
 import os
@@ -28,8 +28,15 @@ def check(text):
         raise SystemExit(f"line is {len(text)} characters; limit is {MAX_CHARS}")
     if not text.strip():
         raise SystemExit("line is only white space")
+    if text != text.strip():
+        raise SystemExit("line must not start or end with white space")
     if "\n" in text or "\r" in text:
         raise SystemExit("line must be a single line")
+    if not text.endswith("."):
+        raise SystemExit("line must be one sentence ending with a full stop")
+    body = text[:-1]
+    if any(mark in body for mark in (".", "!", "?")):
+        raise SystemExit("line must be a single sentence")
 
 
 def main(argv):
